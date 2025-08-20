@@ -1,0 +1,94 @@
+<img src="https://images.unsplash.com/photo-1596462490954-8b649a9b72e8?q=80&w=1600&auto=format&fit=crop" alt="Lip Gloss Nude">
+            <div class="t-body">
+              <div class="t-title">Lip Gloss — Nude</div>
+              <div class="t-meta">Hydrating • Non-sticky</div>
+              <div class="t-actions">
+                <span class="chip price">₦3,500</span>
+                <a class="chip buy" data-item="Lip Gloss — Nude — ₦3,500">Order</a>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <img src="https://images.unsplash.com/photo-1519012620890-3789068f1e2a?q=80&w=1600&auto=format&fit=crop" alt="Lip Gloss Berry">
+            <div class="t-body">
+              <div class="t-title">Lip Gloss — Berry</div>
+              <div class="t-meta">Tinted • High shine</div>
+              <div class="t-actions">
+                <span class="chip price">₦3,500</span>
+                <a class="chip buy" data-item="Lip Gloss — Berry — ₦3,500">Order</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="color:var(--muted);font-size:13px;margin:10px 2px 0">Want more? Tell us what you need on WhatsApp.</p>
+      </div>
+
+      <div id="services" class="section">
+        <h2>💇🏾‍♀️ Services</h2>
+        <div class="services">
+          <div class="service">
+            <div class="t-title">Wig Revamp</div>
+            <p class="t-meta">Deep wash • Conditioning • Restyle</p>
+            <div class="chip price">From ₦10,000</div>
+          </div>
+          <div class="service">
+            <div class="t-title">Install + Styling</div>
+            <p class="t-meta">Meltdown • Curls • Customization</p>
+            <div class="chip price">From ₦8,000</div>
+          </div>
+          <div class="service">
+            <div class="t-title">Home Service</div>
+            <p class="t-meta">We can come to you (Edo & nearby)</p>
+            <div class="chip price">From ₦5,000</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="contact" class="section">
+        <h2>📍 Contact</h2>
+        <div class="card">
+          <p class="t-meta">Open: Mon–Sat • 9am–6pm</p>
+          <p><strong>DM/WhatsApp:</strong> <a id="wa-inline" href="#" target="_blank">Chat now</a></p>
+          <p><strong>Instagram:</strong> <a href="https://instagram.com/yourhandle" target="_blank">@yourhandle</a></p>
+          <p><strong>Pickup:</strong> Benin City, Edo State • Nationwide delivery</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> YOUR_BUSINESS_NAME — All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    // === EDIT THIS: your WhatsApp phone number in international format (no + sign) ===
+    const PHONE = "2348012345678"; // e.g., 23480xxxxxxxx
+
+    // CTA + inline links
+    const baseMsg = encodeURIComponent("Hi! I found your website and I want to order. ");
+    const waLink = https://wa.me/${PHONE}?text=${baseMsg};
+    document.getElementById("whatsapp-cta").href = waLink;
+    document.getElementById("wa-inline").href = waLink;
+
+    // "Order" buttons fill item name into WhatsApp message
+    document.querySelectorAll(".buy").forEach(btn=>{
+      btn.href = https://wa.me/${PHONE}?text=${encodeURIComponent("Hi! I want to order: " + btn.dataset.item)};
+      btn.target = "_blank";
+    });
+
+    // year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click", e=>{
+        const id = a.getAttribute("href");
+        if(id.length>1){
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({behavior:"smooth",block:"start"});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
